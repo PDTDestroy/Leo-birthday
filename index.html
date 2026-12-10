@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Chúc Mừng Sinh Nhật Em Yêu ♥</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,14 +29,15 @@
             image-rendering: pixelated;
         }
 
-        body {
+        html, body {
             font-family: 'VT323', 'Courier New', monospace;
             background-color: var(--pink-bg-deep);
             color: var(--cream);
-            height: 100vh;
-            width: 100vw;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
             user-select: none;
+            -webkit-user-select: none;
             letter-spacing: 0.5px;
         }
 
@@ -77,7 +78,7 @@
         /* Nút bấm Pixel */
         .pixel-btn {
             font-family: 'VT323', monospace;
-            font-size: 1.4rem;
+            font-size: 1.45rem;
             padding: 10px 22px;
             background: var(--pink-hot);
             color: #ffffff;
@@ -99,7 +100,7 @@
                 0px 0px 0px var(--shadow-pixel);
         }
 
-        /* ================= MÀN HÌNH KHÓA MẬT KHẨU ================= */
+        /* ================= MÀN HÌNH MỞ KHÓA: BỨC THƯ TÌNH PIXEL ================= */
         #login-screen {
             position: fixed;
             inset: 0;
@@ -123,453 +124,33 @@
             visibility: hidden;
             pointer-events: none;
         }
-        .lock-box {
-            max-width: 420px;
-            width: 100%;
-            text-align: center;
-        }
-        .lock-body { padding: 26px 24px 28px; }
-        .pixel-heart-icon {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            margin: 10px 0 36px;
-            background: transparent;
-            box-shadow:
-                -12px 0 var(--pink-hot), 12px 0 var(--pink-hot),
-                -24px 12px var(--pink-hot), -12px 12px var(--pink-neon), 0px 12px var(--pink-hot), 12px 12px var(--pink-hot), 24px 12px var(--pink-hot),
-                -24px 24px var(--pink-hot), -12px 24px var(--pink-hot), 0px 24px var(--pink-hot), 12px 24px var(--pink-hot), 24px 24px var(--pink-hot),
-                -12px 36px var(--pink-hot), 0px 36px var(--pink-hot), 12px 36px var(--pink-hot),
-                0px 48px var(--pink-hot);
-            animation: heartBeat 1s steps(2) infinite;
-        }
-        @keyframes heartBeat {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.12); }
-        }
-        .lock-body h2 {
-            font-size: 2rem;
-            color: var(--pink-hot);
-            margin-bottom: 8px;
-            text-shadow: 2px 2px 0px var(--pink-pastel);
-        }
-        .lock-body p {
-            font-size: 1.35rem;
-            margin-bottom: 18px;
-            line-height: 1.3;
-        }
-        .lock-body input {
-            width: 100%;
-            padding: 10px 14px;
-            font-family: 'VT323', monospace;
-            font-size: 1.6rem;
-            text-align: center;
-            border: 4px solid var(--border-dark);
-            background: #ffffff;
-            color: var(--border-dark);
-            outline: none;
-            margin-bottom: 16px;
-            box-shadow: inset 3px 3px 0px #f3c6d8;
-        }
-        .lock-body input:focus {
-            background: #fff0f6;
-            border-color: var(--pink-hot);
-        }
-        #error-msg {
-            color: #d90429;
-            font-size: 1.25rem;
-            margin-top: 12px;
-            min-height: 24px;
-        }
 
-        /* ================= HỆ THỐNG SLIDE (KHÔNG THANH ĐIỀU HƯỚNG) ================= */
-        #presentation {
+        .envelope-shell {
             position: relative;
+            max-width: 450px;
             width: 100%;
-            height: 100%;
-            display: none;
-            cursor: pointer;
-        }
-        .slide {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 25px 20px 55px;
-            text-align: center;
-            opacity: 0;
-            visibility: hidden;
-            transform: scale(0.97);
-            transition: opacity 0.55s steps(6), transform 0.55s steps(6), visibility 0.55s;
-            overflow: hidden;
-        }
-        .slide.active {
-            opacity: 1;
-            visibility: visible;
-            transform: scale(1);
-            z-index: 2;
-        }
-        .slide-content {
-            position: relative;
-            z-index: 3;
-            max-width: 720px;
-            width: 100%;
-        }
-
-        /* Gợi ý nhỏ nhấp nháy ở mép dưới thay cho thanh Trước/Tiếp */
-        .tap-hint {
-            position: fixed;
-            bottom: 16px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 40;
-            font-size: 1.25rem;
-            color: #ffffff;
-            background: rgba(74, 14, 46, 0.72);
-            border: 2px solid var(--pink-pastel);
-            padding: 4px 14px;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.5s steps(4);
-            animation: floatHint 1.4s steps(3) infinite;
-            white-space: nowrap;
-        }
-        .tap-hint.visible { opacity: 1; }
-        @keyframes floatHint {
-            0%, 100% { transform: translate(-50%, 0); }
-            50% { transform: translate(-50%, -4px); }
-        }
-
-        /* ================= SLIDE 1: TÊN LỬA CHÂM NGÒI & PHÁO HOA CHỮ ================= */
-        #slide-1 {
-            background: linear-gradient(180deg, #1d0514 0%, #3b0d26 65%, #5c163d 100%);
-            padding: 0;
-        }
-        #firework-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-            z-index: 1;
-        }
-
-        /* ================= SLIDE 2: NHIỀU MÈO PIXEL CHƠI ĐÙA QUANH CÂU CHÚC ================= */
-        #slide-2 {
-            background-color: #ffe0ee;
-            background-image:
-                linear-gradient(rgba(255, 133, 179, 0.22) 2px, transparent 2px),
-                linear-gradient(90deg, rgba(255, 133, 179, 0.22) 2px, transparent 2px);
-            background-size: 28px 28px;
-        }
-        #cats-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
-        .cat-card-wrapper {
-            position: relative;
-            max-width: 580px;
-            width: 92%;
-            margin: 0 auto;
-            z-index: 3;
-        }
-        /* Hai bé mèo pixel ngồi ngay trên viền trên của khung lời chúc */
-        .perched-cat {
-            position: absolute;
-            top: -54px;
-            width: 66px;
-            height: 58px;
-            z-index: 4;
-            animation: catBob 0.9s steps(2) infinite;
-        }
-        .perched-cat.left { left: 22px; }
-        .perched-cat.right {
-            right: 22px;
-            animation-delay: 0.45s;
-        }
-        @keyframes catBob {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
-        }
-        .cat-wish-body {
-            padding: 30px 26px;
-        }
-        .cat-wish-body h2 {
-            font-size: clamp(2.1rem, 5vw, 3rem);
-            color: var(--pink-hot);
-            margin-bottom: 12px;
-            text-shadow: 2px 2px 0px var(--pink-soft);
-        }
-        .cat-wish-body p {
-            font-size: 1.5rem;
-            line-height: 1.45;
-            color: var(--border-dark);
-        }
-
-        /* ================= SLIDE 3: CÚN CON VẪY ĐUÔI 2 BÊN & NỀN SLIDE 2 CŨ ================= */
-        #slide-3 {
-            background-color: #ff99c2;
-            background-image: radial-gradient(#ff70a6 3px, transparent 3px);
-            background-size: 24px 24px;
-        }
-        .balloon-container {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .pixel-balloon {
-            position: absolute;
-            bottom: -110px;
-            width: 44px;
-            height: 52px;
+            background: #ff99c2;
             border: 4px solid var(--border-dark);
-            box-shadow:
-                inset -6px -6px 0px rgba(0, 0, 0, 0.16),
-                inset 6px 6px 0px rgba(255, 255, 255, 0.45);
-            animation: risePixel linear infinite;
-        }
-        .pixel-balloon::after {
-            content: '';
-            position: absolute;
-            bottom: -36px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 4px;
-            height: 32px;
-            background: var(--border-dark);
-        }
-        @keyframes risePixel {
-            0% { transform: translateY(0); opacity: 0; }
-            12% { opacity: 1; }
-            100% { transform: translateY(-120vh); opacity: 0; }
+            box-shadow: 10px 10px 0px rgba(74, 14, 46, 0.55);
+            padding: 12px;
         }
 
-        .slide3-layout {
-            position: relative;
-            z-index: 3;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 24px;
-            width: 100%;
-            max-width: 1020px;
-        }
-        .puppy-side {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            flex-shrink: 0;
-        }
-        .puppy-svg {
-            width: 145px;
-            height: 130px;
-            filter: drop-shadow(5px 5px 0px rgba(74, 14, 46, 0.45));
-            animation: puppyBounce 0.8s steps(2) infinite;
-        }
-        .puppy-side.right .puppy-svg {
-            transform: scaleX(-1);
-            animation-name: puppyBounceFlip;
-            animation-delay: 0.35s;
-        }
-        @keyframes puppyBounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
-        }
-        @keyframes puppyBounceFlip {
-            0%, 100% { transform: scaleX(-1) translateY(0); }
-            50% { transform: scaleX(-1) translateY(-6px); }
-        }
-        /* Hiệu ứng vẫy đuôi pixel cho cún con */
-        .puppy-tail {
-            transform-box: fill-box;
-            transform-origin: 90% 90%;
-            animation: wagTail 0.32s steps(3) infinite alternate;
-        }
-        @keyframes wagTail {
-            0% { transform: rotate(-22deg); }
-            100% { transform: rotate(24deg); }
-        }
-        .puppy-heart {
-            font-size: 1.7rem;
-            color: #ffffff;
-            text-shadow: 2px 2px 0px var(--pink-hot);
-            animation: floatUpHeart 1.2s steps(4) infinite;
-            margin-bottom: -6px;
-        }
-        @keyframes floatUpHeart {
-            0% { transform: translateY(4px); opacity: 0.5; }
-            50% { transform: translateY(-6px); opacity: 1; }
-            100% { transform: translateY(4px); opacity: 0.5; }
-        }
-
-        .wishes-column {
-            flex: 1;
-            max-width: 580px;
-        }
-        .wishes-title {
-            font-size: clamp(1.9rem, 4.5vw, 2.8rem);
-            margin-bottom: 18px;
-            color: #ffffff;
-            text-shadow: 4px 4px 0px var(--border-dark);
-            text-transform: uppercase;
-        }
-        .wish-list {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-        .wish-item {
-            padding: 14px 18px;
-            text-align: left;
-            opacity: 0;
-            transform: translateX(-60px);
-            transition: all 0.55s steps(8);
-            border-left: 12px solid var(--pink-hot) !important;
-        }
-        .wish-item:nth-child(2) {
-            border-left-color: #ff85b3 !important;
-            transform: translateX(60px);
-            transition-delay: 0.25s;
-        }
-        .wish-item:nth-child(3) {
-            border-left-color: #d63384 !important;
-            transform: translateX(-60px);
-            transition-delay: 0.5s;
-        }
-        #slide-3.active .wish-item {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        .wish-item h3 {
-            font-size: 1.55rem;
-            color: var(--pink-hot);
-            margin-bottom: 3px;
-        }
-        .wish-item p {
-            font-size: 1.3rem;
-            color: var(--border-dark);
-            line-height: 1.3;
-        }
-
-        /* ================= SLIDE 4: BÁNH KEM PIXEL & THỔI NẾN ================= */
-        #slide-4 {
-            background-color: #591438;
-            background-image:
-                repeating-linear-gradient(
-                    0deg,
-                    rgba(255, 179, 209, 0.08) 0px,
-                    rgba(255, 179, 209, 0.08) 4px,
-                    transparent 4px,
-                    transparent 12px
-                );
-        }
-        .cake-stage {
-            padding: 26px 24px 26px;
-            max-width: 560px;
-            margin: 0 auto;
-        }
-        .cake-title {
-            font-size: clamp(1.9rem, 4.5vw, 2.7rem);
-            color: var(--pink-hot);
-            text-shadow: 2px 2px 0px var(--pink-soft);
-        }
-        .cake-wrapper {
-            position: relative;
-            margin: 32px auto 24px;
-            width: 220px;
-            height: 185px;
-            cursor: pointer;
-        }
-        .cake-plate {
-            position: absolute;
-            bottom: 0;
-            left: 10px;
-            width: 200px;
-            height: 14px;
-            background: var(--pink-pastel);
-            border: 4px solid var(--border-dark);
-        }
-        .cake-base {
-            position: absolute;
-            bottom: 10px;
-            left: 24px;
-            width: 172px;
-            height: 76px;
-            background: #ff66a3;
-            border: 4px solid var(--border-dark);
-            box-shadow: inset -10px 0px 0px #e03e7f;
-        }
-        .cake-drip-1 {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 18px;
-            background: #ffffff;
-            border-bottom: 4px solid var(--border-dark);
-        }
-        .cake-sprinkles {
-            position: absolute;
-            top: 32px;
-            left: 18px;
-            width: 10px;
-            height: 10px;
-            background: var(--gold-pixel);
-            box-shadow:
-                32px 10px 0px #ffffff,
-                68px -4px 0px var(--gold-pixel),
-                104px 12px 0px #ffd6e7,
-                126px -2px 0px #ffffff;
-        }
-        .cake-top {
-            position: absolute;
-            bottom: 82px;
-            left: 50px;
-            width: 120px;
-            height: 52px;
-            background: #ffb3d1;
-            border: 4px solid var(--border-dark);
-            box-shadow: inset -8px 0px 0px #ff85b3;
-        }
-        .cake-drip-2 {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 14px;
-            background: #fff0f6;
-            border-bottom: 4px solid var(--border-dark);
-        }
-        .candle {
-            position: absolute;
-            bottom: 130px;
-            width: 14px;
-            height: 36px;
+        /* Viền sọc phong bì thư tình Pixel */
+        .airmail-border {
             background: repeating-linear-gradient(
-                0deg,
-                #ffffff 0px, #ffffff 6px,
-                var(--pink-hot) 6px, var(--pink-hot) 12px
+                135deg,
+                #ff4d94 0px, #ff4d94 12px,
+                #ffffff 12px, #ffffff 24px,
+                #ff85b3 24px, #ff85b3 36px,
+                #ffffff 36px, #ffffff 48px
             );
-            border: 3px solid var(--border-dark);
+            padding: 8px;
+            border: 4px solid var(--border-dark);
         }
-        .candle.c1 { left: 72px; }
-        .candle.c2 { left: 103px; height: 42px; }
-        .candle.c3 { left: 134px; }
-        .flame {
-            position: absolute;
-            top: -22px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 14px;
-            height: 18px;
-            background: var(--gold-pixel);
-            border: 3px solid #ff7b00;
-            box-shadow: 0
+
+        .love-letter-paper {
+            background: #fff9fb;
+            color: var(--border-dark);
+            border: 3px solid var(--border-dark);
+            position: relative;
+            text-align: center;
