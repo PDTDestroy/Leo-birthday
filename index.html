@@ -1080,7 +1080,7 @@
                             <div class="letter-stamp">✉ LOVE YOU MY PASSION CAT</div>
                             <h2>Dear Passion Cat</h2>
                             <p>
-                                Có một điều bất ngờ ngọt ngào đang chờ em phía sau lá thư này.
+                                Có một điều chờ em phía sau lá thư này.
                                 Hãy nhập mật khẩu đặc biệt để mở khóa nhé ♥
                             </p>
                             <div class="pwd-row">
@@ -1159,7 +1159,7 @@
                     <div class="cat-wish-body">
                         <h2>♥ EM LÀ ĐIỀU NGỌT NGÀO NHẤT ♥</h2>
                         <p>
-                            Chúc mừng sinh nhật cô gái nhỏ đáng yêu nhất!
+                            Chúc mừng sinh nhật Mều iu!
                             Cảm ơn em đã xuất hiện, mang theo ánh nắng và biến những ngày bình thường trở nên thật dịu dàng.
                             Mong em tuổi mới luôn vui vẻ, vô lo và mãi giữ nụ cười rạng rỡ này bên người em yêu nhất nhé ♥
                         </p>
@@ -1239,7 +1239,7 @@
                             <p>Mong mọi dự định em ấp ủ đều nhẹ nhàng thành hiện thực, trên từng chặng đường em đi luôn tràn ngập hạnh phúc và may mắn.</p>
                         </div>
                         <div class="pixel-box wish-item">
-                            <h3>♥ ÍT KHÓC, ÍT BUỒN, KHÔNG CÒN TỦI THÂN</h3>
+                            <h3>♥ LUÔN VUI VẺ YÊU ĐỜI</h3>
                             <p>Mong em tuổi mới thật ít khóc, ít buồn và không còn tủi thân nữa, luôn bình yên và mỉm cười thật tươi bên người em yêu nhất nhé!</p>
                         </div>
                     </div>
@@ -1292,7 +1292,7 @@
                         <div class="window-dots"><span></span><span></span></div>
                     </div>
                     <div class="cake-stage">
-                        <h2 class="cake-title">♥ NHẮM MẮT VÀ ƯỚC NHÉ EM YÊU ♥</h2>
+                        <h2 class="cake-title">♥ NHẮM MẮT VÀ ƯỚC NHÉ LEO ♥</h2>
                         <div class="cake-wrapper" onclick="blowCandles(event)">
                             <div class="candle c1"><div class="flame"></div></div>
                             <div class="candle c2"><div class="flame"></div></div>
@@ -1321,7 +1321,7 @@
                     <div class="window-dots"><span></span><span></span></div>
                 </div>
                 <div class="final-card-body">
-                    <h1>♥ YÊU EM RẤT NHIỀU! ♥</h1>
+                    <h1>♥ YÊU LEO RẤT NHIỀU! ♥</h1>
                     <p>
                         Chúc mừng sinh nhật người con gái anh thương nhất trên đời!
                         Mỗi bức ảnh phía sau đều là một khoảnh khắc thật đẹp và đáng trân quý.
@@ -1354,7 +1354,8 @@
         let currentSlide = 0;
         const slides = document.querySelectorAll('.slide');
         const totalSlides = slides.length;
-        let confettiActive = false;
+        let confettiRunning = false;
+        let confettiAnimId = null;
         let hintTimer = null;
         let isUnlocked = false;
         let envelopeOpened = false;
@@ -1435,12 +1436,14 @@
             clearTimeout(hintTimer);
 
             if (index === 0) {
+                stopPixelConfetti();
                 tapHint.classList.remove('visible');
                 startSlide1RocketShow();
                 hintTimer = setTimeout(() => {
                     if (currentSlide === 0) tapHint.classList.add('visible');
                 }, 4600);
             } else if (index < totalSlides - 1) {
+                if (index !== 3) stopPixelConfetti();
                 tapHint.classList.add('visible');
             } else {
                 tapHint.classList.remove('visible');
@@ -1458,13 +1461,14 @@
 
         function replayAll(e) {
             if (e) e.stopPropagation();
+            relightCandles();
             showSlide(0);
         }
 
-        // ĐIỀU KHIỂN BẰNG PHÍM TIẾN / LÙI TRÊN BÀN PHÍM
+        // ĐIỀU KHIỂN BẰNG PHÍM TIẾN / LÙI TRÊN BÀN PHÍM (Tránh xung đột phím Space khi bấm nút)
         document.addEventListener('keydown', (e) => {
             if (!isUnlocked) return;
-            if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') {
                 e.preventDefault();
                 changeSlide(1);
             } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
@@ -2114,7 +2118,10 @@
         // 7. SLIDE 4: THỔI NẾN BÁNH KEM PIXEL
         // ==========================================================
         function blowCandles(e) {
-            if (e) e.stopPropagation();
+            if (e) {
+                e.stopPropagation();
+                if (e.currentTarget && e.currentTarget.blur) e.currentTarget.blur();
+            }
             document.querySelectorAll('.flame').forEach(f => f.classList.add('out'));
             document.getElementById('cake-status').textContent = "♥ Điều ước của em chắc chắn sẽ thành sự thật! Chúc em đón thật nhiều mùa sinh nhật thật hạnh phúc bên người em yêu nhất ♥";
             const btn = document.getElementById('blow-btn');
@@ -2124,12 +2131,16 @@
         }
 
         function relightCandles(e) {
-            if (e) e.stopPropagation();
+            if (e) {
+                e.stopPropagation();
+                if (e.currentTarget && e.currentTarget.blur) e.currentTarget.blur();
+            }
             document.querySelectorAll('.flame').forEach(f => f.classList.remove('out'));
             document.getElementById('cake-status').textContent = "Chạm vào bánh kem hoặc nhấn nút để thổi nến và gửi điều ước nhé!";
             const btn = document.getElementById('blow-btn');
             btn.textContent = "♥ THỔI NẾN NGAY ♥";
             btn.onclick = blowCandles;
+            if (currentSlide !== 4) stopPixelConfetti();
         }
 
         // ==========================================================
@@ -2195,9 +2206,22 @@
             btn.textContent = isHidden ? "♥ HIỆN LẠI LỜI CHÚC" : "👁 ẨN CHỮ NGẮM ẢNH";
         }
 
+        function stopPixelConfetti() {
+            confettiRunning = false;
+            if (confettiAnimId) {
+                cancelAnimationFrame(confettiAnimId);
+                confettiAnimId = null;
+            }
+            const canvas = document.getElementById('confetti-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
         function startPixelConfetti() {
-            if (confettiActive) return;
-            confettiActive = true;
+            if (confettiRunning) return;
+            confettiRunning = true;
             const canvas = document.getElementById('confetti-canvas');
             const ctx = canvas.getContext('2d');
             let W = canvas.width = Math.max(window.innerWidth, 320);
@@ -2218,6 +2242,7 @@
             }));
 
             function update() {
+                if (!confettiRunning) return;
                 ctx.clearRect(0, 0, W, H);
                 pieces.forEach(p => {
                     p.y += p.speed;
@@ -2230,7 +2255,7 @@
                     ctx.fillStyle = p.color;
                     ctx.fillRect(px, py, p.size, p.size);
                 });
-                requestAnimationFrame(update);
+                confettiAnimId = requestAnimationFrame(update);
             }
             update();
         }
